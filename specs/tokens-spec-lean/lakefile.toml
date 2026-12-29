@@ -1,9 +1,0 @@
-name = "innerface_tokens_spec"
-defaultTargets = ["InnerfaceTokensSpec", "check-tokens"]
-
-[[lean_lib]]
-name = "InnerfaceTokensSpec"
-
-[[lean_exe]]
-name = "check-tokens"
-root = "Main"

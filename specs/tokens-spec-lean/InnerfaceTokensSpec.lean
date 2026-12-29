@@ -1,2 +1,0 @@
-import InnerfaceTokensSpec.Spec
-import InnerfaceTokensSpec.Theorems

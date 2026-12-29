@@ -1,9 +1,0 @@
-name = "innerface_logo_spec"
-defaultTargets = ["InnerfaceLogoSpec", "check-logo"]
-
-[[lean_lib]]
-name = "InnerfaceLogoSpec"
-
-[[lean_exe]]
-name = "check-logo"
-root = "Main"

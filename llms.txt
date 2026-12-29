@@ -1,116 +1,109 @@
-# innerface-design
+# innerface-design-public
 
-> innerface のデザインシステム正本。@innerface/design-system v2.0.0(package.json の version と一致させる)。
-> トークン・部品・泡網目・ブランドガイドの値はここから引く。ここに無い値を作らない。
+> innerface のデザインシステム v2.0 公開資料。公開ガイド: https://innerface-jp.github.io/innerface-design-public/
+> トークン・部品仕様・泡網目・ブランドガイドの値はここから引く。ここに無い値を作らない。
 
 ## 読む順
-- tokens/tokens.json: トークン正本(W3C DTCG)。dist/tokens.css・dist/tailwind-theme.css・dist/motion-tokens.{ts,js,d.ts}・dist/video-tokens.json の 6 ファイルを生成する
-- src/styles/design-system.css: 部品スタイル(tokens.css と foam.css を読み込む)
-- src/index.ts: React 部品の入口
-- skills/innerface-design-knowledge/SKILL.md: AI ワーカー向けの手順と Do / Don't
-- brand/index.html: 生きたブランドガイド(file:// で開ける。実寸 Configurator を含む)
-- DESIGN.md / brand.md: 人向けの仕様と理由
+- brand/index.html: 単体で開けるブランドガイド（公開 URL: https://innerface-jp.github.io/innerface-design-public/。実寸 Configurator を含む）
+- tokens/tokens.json: トークン定義（W3C DTCG 形式。Primitive / Semantic / Component の 3 層）
+- brand.md: ブランド規則・配色・ロゴ・書体・アイコン・禁止事項の仕様書
+- DESIGN.md: 詳細な数値・UI 部品・泡網目・3D CG・スライド造形の仕様書
+- brand/masters/・brand/generated/・brand/icons/・assets/: ロゴ原版、生成ロゴ 4 体系、独自ピクセルアイコン 18 点、書体
 
 ## 表記
-- ブランド名は全面小文字の innerface。文頭・見出し・ロゴ・コードのコメントでも大文字にしない
+- ブランド名は全面小文字の innerface。文頭・見出し・ロゴ・コメントでも大文字にしない
 
-## シンボル(公式 F01 円グリッド版 V2_br_bold、公式ロゴパック v4、2026-12-10)
-- 原版は 1 つ: brand/masters/symbol-master.svg(純ベクター、viewBox 0 0 256 256、10 個のアポロニウスの接円の弧で構成し右下内側アーチを最大 6.5px 補強した V2_br_bold、閉じた 3 次ベジェ 1 本・16 頂点、data-ink-box="25 20.78 231 235.5"、最大 G1 角度差 0.003°、svg_audit 100/100、Lean 4 check-logo 合格 AR 95%・D 40%)。下のゆりかごから円に沿って頂部の炎の先端へ一筆で立ち上がる器の形
-- 層 A・層 B・単色墨・白抜き・スタンプとも同じ正立の形。上下反転(scale(1,-1))も 180° 回転もしない
-- ロゴは静止形(V2_br_bold)を正本とし、専用の変形アニメーションやモーションマークは使わない。映像や UI での出現時も輪郭の変形・扇形切り欠き・上下反転・180° 回転は行わず、必要な場合のみ静かな不透明度フェード(opacity)で提示する
-- 層 B(対話アプリ / innerface.jp / app.innerface.jp): t = 0.45·nx + 0.55·ny(左上 → 右下)。#46BC98 0 / #46BC98 0.48 / #F26E9A 0.86 / #E44A7E 1
-- 層 A(プロトコル・DB / protocol.innerface.jp / api.innerface.jp): t = 0.55·nx + 0.45·(1 − ny)(左下 → 右上)。#165DFF 0 / #4E8DFF 0.52 / #FFDA47 0.82 / #F5B800 1
+## シンボル（公式 F01 円グリッド版 V2_br_bold、公式ロゴパック v4、2026-12-10）
+- 原版は 1 つ: brand/masters/symbol-master.svg（純ベクター、viewBox 0 0 256 256、10 個のアポロニウスの接円の弧で構成し右下内側アーチを最大 6.5px 補強した V2_br_bold、閉じた 3 次ベジェ 1 本・16 頂点、data-ink-box="25 20.78 231 235.5"、最大 G1 角度差 0.003°、縦横比 95%・面密度 40%）。下のゆりかごから円に沿って頂部の炎の先端へ一筆で立ち上がる器の形
+- 層 A・層 B・単色墨・白抜き・スタンプとも同じ正立の形。上下反転（scale(1,-1)）も 180° 回転もしない
+- ロゴは静止形（V2_br_bold）を正本とし、専用の変形アニメーションやモーションマークは使わない。映像や UI での出現時も輪郭の変形・扇形切り欠き・上下反転・180° 回転は行わず、必要な場合のみ静かな不透明度フェード（opacity）で提示する
+- 層 B（対話アプリ / innerface.jp / app.innerface.jp）: t = 0.45·nx + 0.55·ny（左上 → 右下）。#46BC98 0 / #46BC98 0.48 / #F26E9A 0.86 / #E44A7E 1
+- 層 A（プロトコル・DB / protocol.innerface.jp / api.innerface.jp）: t = 0.55·nx + 0.45·(1 − ny)（左下 → 右上）。#165DFF 0 / #4E8DFF 0.52 / #FFDA47 0.82 / #F5B800 1
 - nx・ny はインクの外接矩形で正規化した座標。グラデは userSpaceOnUse で、インクの外接矩形の角に t = 0 と 1 が来る
-- インクはほぼ正方形(206:215)。正方形の枠(favicon・アプリアイコン・symbolmark.png)にはインクの外接矩形の中心を枠の中心にそろえて置く。引き伸ばさない・切らない
-- 白抜きは約 0.55(面積比 3.0%)細らせた白抜き用の原版 brand/masters/symbol-white-master.svg・wordmark-white-master.svg から作る
-- ワードマーク: Newsreader(可変 opsz・wght、SIL OFL 1.1)のアウトライン。opsz 36・字間 −0.02em。明るい地は wght 500、暗い地の白抜きは wght 470
-- 横組み: シンボル + シンボルのインク幅の 0.33 倍の間 + ワードマーク(高さはシンボルのインクの高さの 0.677 倍、上端を 0.105 倍下げる = 256 単位で +11)。縦組み: シンボルの下に長辺の 0.182 倍の間、長辺の 0.434 倍の高さのワードマークを中央に
-- favicon: 地色 #F6F6F5 の角丸タイル(角丸 22%、32px で rx="7")+ 内側の主墨 0.12 の 1px 極細枠(stroke="#141413" stroke-opacity="0.12" = rgba(20,20,19,0.12))+ 層の主色の単色の純ベクター。層 B = #0F7356、層 A = #1148C8。インクの外接矩形の中心をタイルの中心に、インクの高さは 32px で 23.0px・16px で 11.6px。線で光学的に太らせる(32px 0.7px・16px 0.8px、角と端は丸)。brand/generated/logos/favicon-{a,b}.svg・favicon-{16,32}-{a,b}.png・favicon-{a,b}.ico(assets/generated/favicon* は層 B と同じ)。HTML は SVG を優先し ?v=5 を付ける: <link rel="icon" type="image/svg+xml" href="/favicon-b.svg?v=5">
-- 公式粒状原版: assets/symbolmark.svg(層 B)/ assets/symbolmark-b.svg(層 A)、横組み logotypo-yoko(-b).svg、縦組み logotypo(-b).svg。公式ロゴパック v4 の PNG を可逆で切り出したもの。-b が層 A なのは旧名の名残
-- 生成物: brand/generated/logos/(ロゴ 4 体系、npm run build:brand)、assets/generated/(npm run build:icons。logotypo-yoko.png は 957×200、wordmark.png は 1167×224、極小用 pixel-mark-20.png は 20×20)
+- インクはほぼ正方形（206:215）。正方形の枠（favicon・アプリアイコン・symbolmark.png）にはインクの外接矩形の中心を枠の中心にそろえて置く。引き伸ばさない・切らない
+- 白抜きは約 0.55（面積比 3.0%）細らせた白抜き用の原版 brand/masters/symbol-white-master.svg・wordmark-white-master.svg から作る
+- ワードマーク: Newsreader（可変 opsz・wght、SIL OFL 1.1）のアウトライン。opsz 36・字間 −0.02em。明るい地は wght 500、暗い地の白抜きは wght 470
+- 横組み: シンボル + シンボルのインク幅の 0.33 倍の間 + ワードマーク（高さはシンボルのインクの高さの 0.677 倍、上端を 0.105 倍下げる = 256 単位で +11）。縦組み: シンボルの下に長辺の 0.182 倍の間、長辺の 0.434 倍の高さのワードマークを中央に
+- favicon: 地色 #F6F6F5 の角丸タイル（角丸 22%、32px で rx="7"）+ 内側の主墨 0.12 の 1px 極細枠（stroke="#141413" stroke-opacity="0.12" = rgba(20,20,19,0.12)）+ 層の主色の単色の純ベクター。層 B = #0F7356、層 A = #1148C8。インクの外接矩形の中心をタイルの中心に、インクの高さは 32px で 23.0px・16px で 11.6px。線で光学的に太らせる（32px 0.7px・16px 0.8px、角と端は丸）。brand/generated/logos/favicon-{a,b}.svg・favicon-{16,32}-{a,b}.png・favicon-{a,b}.ico（assets/generated/favicon* は層 B と同じ）。HTML は SVG を優先し ?v=5 を付ける: <link rel="icon" type="image/svg+xml" href="/favicon-b.svg?v=5">
+- 公式粒状原版: assets/symbolmark.svg（層 B）/ assets/symbolmark-b.svg（層 A）、横組み logotypo-yoko(-b).svg、縦組み logotypo(-b).svg。公式ロゴパック v4 の PNG を可逆で切り出したもの。-b が層 A なのは旧名の名残
+- 生成済みロゴ・アイコン資産: brand/generated/logos/（ロゴ 4 体系）、assets/generated/（logotypo-yoko.png は 957×200、wordmark.png は 1167×224、極小用 pixel-mark-20.png は 20×20）
 
-## 層(2 層の配色)
-- 層 A(プロトコル・分散パーソナル DB / api.innerface.jp / protocol.innerface.jp): 主ボタン コバルト #1148C8 × 空気 ひまわり #F5B800 / #FFDA47 × 泡 コバルト #165DFF / #86AEFF。強調文字ゴールド #946200
-- 層 B(対話アプリ / app.innerface.jp / innerface.jp): 主ボタン エメラルド #0F7356 × 空気 エメラルド #128D6B / #46BC98 × 泡 ローズ #E44A7E / #F79AB8。アクセント文字 #0D6E53
-- 停止・退出・失効は両層ともローズ #B82E5E(確認待ちは #8A2144)
-- 切替: .if-layer-a / .if-layer-b のクラス 1 個、または [data-if-layer="a|b"]([data-layer] は短縮形)。:root は層 A
-- v1.1 → v2.0 移行: 層 a/b の配色を入れ替え(層 A = コバルト青、層 B = 深エメラルド)。:root 既定は層 A。innerface.jp は data-if-layer="b"、protocol.innerface.jp は data-if-layer="a" を指定する
+## 層（2 層の配色）
+- 層 A（プロトコル・分散パーソナル DB / api.innerface.jp / protocol.innerface.jp）: 主ボタン コバルト #1148C8 × 空気 ひまわり #F5B800 / #FFDA47 × 泡 コバルト #165DFF / #86AEFF。強調文字ゴールド #946200
+- 層 B（対話アプリ / app.innerface.jp / innerface.jp）: 主ボタン エメラルド #0F7356 × 空気 エメラルド #128D6B / #46BC98 × 泡 ローズ #E44A7E / #F79AB8。アクセント文字 #0D6E53
+- 停止・退出・失効は両層ともローズ #B82E5E（確認待ちは #8A2144）
+- 切替: .if-layer-a / .if-layer-b のクラス 1 個、または [data-if-layer="a|b"]（[data-layer] は短縮形）。:root は層 A
+- v1.1 → v2.0 移行: 層 a/b の配色を入れ替え（層 A = コバルト青、層 B = 深エメラルド）。:root 既定は層 A。innerface.jp は data-if-layer="b"、protocol.innerface.jp は data-if-layer="a" を指定する
 - 地 #F6F6F5、主墨 #141413、副墨 #4C4A45
 
-## トークン(CSS 変数)
+## トークン（CSS 変数）
 - コントラスト段階: --if-bg-base(#F6F6F5) / --if-bg-surface(#FFFFFF) / --if-bg-frosted(rgba(246,246,245,0.78)) / --if-contrast-high(#141413, 7:1 以上) / --if-contrast-medium(#4C4A45, AAA 8.18:1) / --if-contrast-low(rgba(20,20,19,0.14), 1px 区切り線)
 - 層で変わる: --if-primary / --if-primary-hover / --if-primary-active / --if-accent-text / --if-focus-ring / --if-ai-tag-bg / --if-ai-tag-border / --if-ai-tag-fg / --if-air-strong / --if-air-soft / --if-foam-main / --if-foam-light / --if-surface-tint
 - 既存の意味トークン: --if-bg / --if-fg / --if-fg-muted / --if-border / --if-border-strong / --if-surface-control / --if-danger(-hover/-active)
-- 角丸は 3 つだけ: --if-radius-none 0px(情報面・表・区切り線)/ --if-radius-control 8px(並ぶボタン・入力・セグメント・トースト)/ --if-radius-pill 999px(余白に単独で置く操作・AI-Tag)
-- 余白: 8px 刻み(--if-space-1..16 = 8/16/24/32/48/64/96/128px)
-- Fluid 余白(rem + vw の clamp):
+- 角丸は 3 つだけ: --if-radius-none 0px（情報面・表・区切り線）/ --if-radius-control 8px（並ぶボタン・入力・セグメント・トースト）/ --if-radius-pill 999px（余白に単独で置く操作・AI-Tag）
+- 余白: 8px 刻み（--if-space-1..16 = 8/16/24/32/48/64/96/128px）
+- Fluid 余白（rem + vw の clamp）:
   - --if-space-fluid-xs: clamp(0.5rem, 0.42rem + 0.37vw, 0.75rem)
   - --if-space-fluid-sm: clamp(0.75rem, 0.67rem + 0.37vw, 1rem)
   - --if-space-fluid-md: clamp(1rem, 0.83rem + 0.74vw, 1.5rem)
   - --if-space-fluid-lg: clamp(1.5rem, 1.17rem + 1.48vw, 2.5rem)
   - --if-space-fluid-xl: clamp(2rem, 1.33rem + 2.96vw, 4rem)
-- Fluid 文字(上限 ÷ 下限 ≤ 2.5 のため 200% 拡大で WCAG 1.4.4 を満たす):
+- Fluid 文字（上限 ÷ 下限 ≤ 2.5 のため 200% 拡大で WCAG 1.4.4 を満たす）:
   - --if-text-fluid-display: clamp(2rem, 1.33rem + 2.96vw, 3.5rem)
   - --if-text-fluid-h1: clamp(1.625rem, 1.25rem + 1.67vw, 2.5rem)
-  - --if-text-fluid-h2: clamp(1.25rem, 1.04rem + 0.93vw, 1.875rem)(1440px で 30px)
-  - --if-text-fluid-body: clamp(0.9375rem, 0.89rem + 0.19vw, 1.0625rem)(1440px で 17px)
-- 光学トラッキング 4 段階(大きい文字ほど詰め、小さい文字ほどわずかに開く。和文は font-feature-settings: "palt" 1 併用で画数の多い漢字が潰れない -0.02em を上限とし、:lang(en) では display / heading を -0.03em / -0.02em へ自動切替。Newsreader ワードマークは -0.02em 固定、tabular-nums の数値列・タイマーは 0em 基本):
-  - --if-tracking-display: -0.02em(40px 以上・LP ヒーロー等の大見出し。:lang(en) / --if-tracking-display-latin は -0.03em)
-  - --if-tracking-heading: -0.015em(22–36px・コンソール見出し・対面中央の大文字。:lang(en) / --if-tracking-heading-latin は -0.02em)
-  - --if-tracking-body: 0em(14–16px・本文は読みやすさ優先で詰めない。和欧共通)
-  - --if-tracking-caption: 0.02em(11–13px・小ラベル・バッジ・補足。和欧共通、和文は 13px 以上)
-- モーション 4 段階(dist/tokens.css が prefers-reduced-motion: reduce で 4 段とも 1ms に縮める。既存部品の --if-dur-* は design-system.css の reduce 規則で止まる):
-  - --if-motion-duration-short: 250ms(ボタン・トグル・ポップオーバー)
-  - --if-motion-duration-moderate: 400ms(モーダル・切替)
-  - --if-motion-duration-long: 600ms(通知・フライアウト)
-  - --if-motion-duration-very-long: 1200ms(ローダー)
+  - --if-text-fluid-h2: clamp(1.25rem, 1.04rem + 0.93vw, 1.875rem)（1440px で 30px）
+  - --if-text-fluid-body: clamp(0.9375rem, 0.89rem + 0.19vw, 1.0625rem)（1440px で 17px）
+- 光学トラッキング 4 段階（大きい文字ほど詰め、小さい文字ほどわずかに開く。和文は font-feature-settings: "palt" 1 併用で画数の多い漢字が潰れない -0.02em を上限とし、:lang(en) では display / heading を -0.03em / -0.02em へ自動切替。Newsreader ワードマークは -0.02em 固定、tabular-nums の数値列・タイマーは 0em 基本）:
+  - --if-tracking-display: -0.02em（40px 以上・LP ヒーロー等の大見出し。:lang(en) / --if-tracking-display-latin は -0.03em）
+  - --if-tracking-heading: -0.015em（22–36px・コンソール見出し・対面中央の大文字。:lang(en) / --if-tracking-heading-latin は -0.02em）
+  - --if-tracking-body: 0em（14–16px・本文は読みやすさ優先で詰めない。和欧共通）
+  - --if-tracking-caption: 0.02em（11–13px・小ラベル・バッジ・補足。和欧共通、和文は 13px 以上）
+- モーション 4 段階（prefers-reduced-motion: reduce 環境では 4 段とも 1ms に縮退し、部品固有の --if-dur-* 遷移も停止する）:
+  - --if-motion-duration-short: 250ms（ボタン・トグル・ポップオーバー）
+  - --if-motion-duration-moderate: 400ms（モーダル・切替）
+  - --if-motion-duration-long: 600ms（通知・フライアウト）
+  - --if-motion-duration-very-long: 1200ms（ローダー）
 - イージング 3 種:
   - --if-motion-easing-base: cubic-bezier(0.25, 0.1, 0.25, 1)
   - --if-motion-easing-in: cubic-bezier(0.42, 0, 1, 1)
   - --if-motion-easing-out: cubic-bezier(0.23, 1, 0.32, 1)
-- 部品固有の時間(--if-dur-*: press 120ms / hover 140ms / segment 240ms / popover-in 160ms / popover-out 110ms / tooltip-delay 300ms / hold 1400ms / hold-release 180ms / confirm-guard 400ms / confirm-window 5000ms)はそのまま使う
-- JS: import { motion } from "@innerface/design-system/motion-tokens" → motion.scale.duration.{short,moderate,long,veryLong}(ms)/ motion.scale.easing.{base,in,out}
-- Tailwind v4: dist/tailwind-theme.css(--color-if-* / --spacing-fluid-* / --text-fluid-* / --tracking-* / --ease-if-motion-* / --duration-if-motion-*)
-- 動画エンジン: dist/video-tokens.json(@innerface/design-system/video-tokens)。Python の json.load() と JS の import(Node の ESM では with { type: "json" } が必須)で同じ値を読む。schemaVersion・brand・symbol・primitives・layers.{a,b}(ドメイン・Semantic 色・ロゴのグラデ・ロゴのリポジトリ相対パス計 16 点)・motion・videoDefaults(30fps・1920×1080・ショート 1080×1920)
+- 部品固有の時間（--if-dur-*: press 120ms / hover 140ms / segment 240ms / popover-in 160ms / popover-out 110ms / tooltip-delay 300ms / hold 1400ms / hold-release 180ms / confirm-guard 400ms / confirm-window 5000ms）はそのまま使う
+- 動画既定値: 30fps・横動画 1920×1080・ショート 1080×1920・CG カメラ規則 tripod-fixed-subtle-zoom-1.15
 
-## 公式部品(src/index.ts)
-- AiTag / .if-ai-tag(--sm / --md): AI の言い換え・補足・参照に付ける。999px・16px のピクセル AI スパーク・層の色で 4.5:1 以上(半透明の地を重ねた実効色でも)
+## 公式部品仕様
+- AiTag / .if-ai-tag(--sm / --md): AI の言い換え・補足・参照に付ける。999px・16px のピクセル AI スパーク・層の色で 4.5:1 以上（半透明の地を重ねた実効色でも）
 - AiTag の読み上げ: タグは見た目のバッジなので、続く文を包む要素に aria-describedby でタグを結ぶか、文頭に <span class="if-visually-hidden">AI による言い換え:</span> を置く
-- DisclosureSegmented: 3 段階開示(渡さない / AI にだけ渡す / 全部伝える)。選択面は複製レイヤーの clip-path: inset()、補足文は即時切替
+- DisclosureSegmented: 3 段階開示（渡さない / AI にだけ渡す / 全部伝える）。選択面は複製レイヤーの clip-path: inset()、補足文は即時切替
 - HairlineList: 左端 0px 揃え、6px の状態ドット、注目行だけ極淡ティント
-- ConfirmDangerButton: 2 段階クリック(400ms 連打抑止・5 秒で自動解除)。確認待ちは深い塗り + 太字 + 標準フォーカス輪だけ
+- ConfirmDangerButton: 2 段階クリック（400ms 連打抑止・5 秒で自動解除）。確認待ちは深い塗り + 太字 + 標準フォーカス輪だけ
 - HoldToRevokeButton: 長押し 1.4s linear で失効、途中で離すと 180ms で戻る
-- UrlTokenStrip: 上下 1px 罫線の読み取り面(角丸 0)
-- Button(outline / primary / danger / ghost、control / pill、md / sm)、Tabs、Tooltip(1 行固定)、Popover、BottomSheet、Toaster / notify、Input、Switch、BrandMark、AmbientBackdrop、GenerativePixelFoam
-- ボタン: 最小高 40px(sm 32px、タッチ 44px)、並べる間隔 8px 以上、反転は白文字 600。フォーカス輪は全部品で outline 2px solid var(--if-focus-ring) + offset 2px(層 A コバルト / 層 B エメラルド)
+- UrlTokenStrip: 上下 1px 罫線の読み取り面（角丸 0）
+- Button（outline / primary / danger / ghost、control / pill、md / sm）、Tabs、Tooltip（1 行固定）、Popover、BottomSheet、Toaster / 通知、Input、Switch、BrandMark、AmbientBackdrop、GenerativePixelFoam
+- ボタン: 最小高 40px（sm 32px、タッチ 44px）、並べる間隔 8px 以上、反転は白文字 600。フォーカス輪は全部品で outline 2px solid var(--if-focus-ring) + offset 2px（層 A コバルト / 層 B エメラルド）
 
-## すりガラス(.if-frosted-glass)の 3 原則
-1. ニュートラル色だけ(--if-bg-frosted + 1px --if-contrast-low、blur(12px) saturate(140%)。非対応環境は rgba(246,246,245,0.96))
-2. 高コントラストの背景に浮かぶ操作(ツールバー・ドック)だけ
+## すりガラス（.if-frosted-glass）の 3 原則
+1. ニュートラル色だけ（--if-bg-frosted + 1px --if-contrast-low、blur(12px) saturate(140%)。非対応環境は rgba(246,246,245,0.96)）
+2. 高コントラストの背景に浮かぶ操作（ツールバー・ドック）だけ
 3. 大面積のパネル・情報カード・画面全体に使わない。動き続ける canvas の上に backdrop-filter を置かない
 
-## 泡網目(pixel-foam-core.js をチャネル共通で使う。5 チャネル)
-1. LP(動的): CELL 8px・ZOOM 1.5・約 20fps。キャンバスに直接 blur(4px) + 白ベール rgba(246,246,245,0.36) + 128×128 白黒粒状 0.22。reduce ではフレーム 0 で静止
-2. スライド(静止): 4 層の静止フレーム 0(240×135 格子)。図が主役の枚は泡の不透明度 0.22–0.36。密度は corner / band / column / full
-3. 100dvh 対面 UI(app.innerface.jp のライブ対話画面): 層 B の全面 100dvh 泡(約 12fps、reduce で静止)+ 中央の楕円ベール(文字コントラスト 12:1 以上)
-4. 管理・準備 UI(システム UI: app.innerface.jp / api.innerface.jp): 無彩色の UI が主役 + 極薄のスポット滲み(AmbientBackdrop)だけ。対面 UI を除き、全面のすりガラス板・濃い全面網目は置かない
+## 泡網目（4 層直接合成・5 チャネル）
+1. LP（動的）: CELL 8px・ZOOM 1.5・約 20fps。キャンバスに直接 blur(4px) + 白ベール rgba(246,246,245,0.36) + 128×128 白黒粒状 0.22。reduce ではフレーム 0 で静止
+2. スライド（静止）: 4 層の静止フレーム 0（240×135 格子）。図が主役の枚は泡の不透明度 0.22–0.36。密度は corner / band / column / full
+3. 100dvh 対面 UI（app.innerface.jp のライブ対話画面）: 層 B の全面 100dvh 泡（約 12fps、reduce で静止）+ 中央の楕円ベール（文字コントラスト 12:1 以上）
+4. 管理・準備 UI（システム UI: app.innerface.jp / api.innerface.jp）: 無彩色の UI が主役 + 極薄のスポット滲み（AmbientBackdrop）だけ。対面 UI を除き、全面のすりガラス板・濃い全面網目は置かない
 5. 印刷・学内ポスター: CELL 8px・ZOOM 1.15・blur(1.5px)・静止フレーム 0
 
 ## 3D CG・映像のモーション
-- 共通: UI と作用が主役(端末やカメラを動かすためだけに動かさない)/ 手ブレ・微小な揺れ・滑るカーソル追従・派手な 3D 煽り回転を禁止、三脚固定が基本(寄りは真っすぐ穏やかに 1〜2 回まで)/ ロゴのない無印アルミ端末・明るいスタジオ光(暗いネオン調は不可)/ Web 3D は reduce で静止構図
-- 層 B: 俯瞰の固定構図(エメラルド × ローズの人物)+ 正面固定のくっきりした UI インサート + 画面内への自然な寄り
-- 層 A: 4 層の光学ガラススラブ展開(コバルト × ひまわり)+ 低速ターンテーブルまたは正投影の無印アルミ端末
+- 共通: UI と作用が主役（端末やカメラを動かすためだけに動かさない）/ 手ブレ・微小な揺れ・滑るカーソル追従・派手な 3D 煽り回転を禁止、三脚固定が基本（寄りは真っすぐ穏やかに 1〜2 回まで）/ ロゴのない無印アルミ端末・明るいスタジオ光（暗いネオン調は不可）/ Web 3D は reduce で静止構図
+- 層 B: 俯瞰の固定構図（エメラルド × ローズの人物）+ 正面固定のくっきりした UI インサート + 画面内への自然な寄り
+- 層 A: 4 層の光学ガラススラブ展開（コバルト × ひまわり）+ 低速ターンテーブルまたは正投影の無印アルミ端末
 
-## 禁止(AI スロップ)
-- 横長のうねる有機四角枠(.if-org-cell)、角丸の影付きカード、入れ子の箱
-- 左端の 2〜9px 色帯(border-left)
-- transition: all(プロパティを必ず書く)
-- 黒ベタの反転ボタン(主操作は層の主色、停止はローズ)
+## 禁止（AI スロップ）
+- 横長のうねる有機四角枠（.if-org-cell）、角丸の影付きカード、入れ子の箱
+- 左端の 2〜9px 色帯（border-left）
+- transition: all（プロパティを必ず書く）
+- 黒ベタの反転ボタン（主操作は層の主色、停止はローズ）
 - 大文字始まりのブランド名
 - 動き続ける <canvas> の上の backdrop-filter
 - セクション番号付きの英語キッカー、ヘッダーの飾りピルの羅列
 - 角丸 0 / 8 / 999px 以外
-
-## 生成と確認
-- npm run build:tokens → npm run build → npm run build:brand(DESIGN.md・brand.md・トークン・テンプレを変えたら build:brand をやり直す)
-- npm run test:tokens / npm run test:brand(Lean 4 形式検品とブランド生成物の再現性を検証)

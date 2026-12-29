@@ -1,2 +1,0 @@
-import InnerfaceLogoSpec.Spec
-import InnerfaceLogoSpec.Theorems
