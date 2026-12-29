@@ -1,0 +1,27 @@
+/* GenerativePixelFoam(LP)とスライドの背景が共有する 4 層の泡。tokens.css のあとに読む */
+
+/* ===== GenerativePixelFoam(iOS 安全の 4 層合成。backdrop-filter を使わない) ===== */
+.if-foam { position: absolute; inset: 0; overflow: hidden; isolation: isolate; pointer-events: none; }
+/* 空気グラデは層ごとのカスタムプロパティで持つ。直近の層(.if-layer-* / [data-if-layer])の値を継ぐので、層を入れ子にしても泡の色と食い違わない */
+.if-layer-a, [data-layer="a"], :root, [data-if-layer="a"] {
+  --if-foam-air:
+    radial-gradient(68% 66% at 76% 28%, rgba(245, 184, 0, 0.72), rgba(255, 218, 71, 0.36) 48%, transparent 78%),
+    radial-gradient(56% 54% at 18% 84%, rgba(255, 218, 71, 0.34), transparent 72%),
+    var(--if-p-paper-50);
+}
+.if-layer-b, [data-layer="b"], [data-if-layer="b"] {
+  --if-foam-air:
+    radial-gradient(68% 66% at 76% 28%, rgba(18, 141, 107, 0.54), rgba(70, 188, 152, 0.28) 48%, transparent 78%),
+    radial-gradient(56% 54% at 18% 84%, rgba(70, 188, 152, 0.26), transparent 72%),
+    var(--if-p-paper-50);
+}
+.if-foam__air { position: absolute; inset: 0; z-index: 0; background: var(--if-foam-air); }
+.if-foam__canvas {
+  position: absolute; inset: -12px; z-index: 1;
+  display: block; width: calc(100% + 24px); height: calc(100% + 24px);
+  image-rendering: pixelated; image-rendering: crisp-edges;
+  filter: blur(var(--if-c-foam-blur));
+  transform: translateZ(0);
+}
+.if-foam__veil { position: absolute; inset: 0; z-index: 2; background: var(--if-c-foam-veil); }
+.if-foam__grain { position: absolute; inset: 0; z-index: 3; background-repeat: repeat; opacity: var(--if-c-foam-grain-opacity); mix-blend-mode: overlay; }

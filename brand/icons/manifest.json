@@ -1,0 +1,135 @@
+{
+  "name": "innerface icon pack",
+  "style": "pixel-glitch",
+  "grid": 16,
+  "safePadding": 1,
+  "sizes": [
+    16,
+    32
+  ],
+  "scalingNote": "16px (1:1) and 32px (2:1) preserve crisp integer pixel steps across DPR 1/2/3; avoid non-integer 20px/24px scaling",
+  "motifs": [
+    "integer 16x16 pixel grid with subtle 1px horizontal row-shifts and stepped pixel contours — keeping silhouettes intact without slicing across metaphors",
+    "universal metaphors readable at 16px without a label (key, padlock, bell with slash, microphone, chat bubble, clock, chain link, hand)",
+    "no white slits across the shape; the diagonal slash is reserved for mute-receive",
+    "3-step disclosure on one clean symmetric stepped circle: hollow / left half / full"
+  ],
+  "sprite": "sprite.svg",
+  "icons": [
+    {
+      "name": "signal-hand",
+      "file": "signal-hand.svg",
+      "symbol": "if-icon-signal-hand",
+      "label": "手動合図",
+      "note": "いま、少し手伝ってほしい"
+    },
+    {
+      "name": "auto-detect-on",
+      "file": "auto-detect-on.svg",
+      "symbol": "if-icon-auto-detect-on",
+      "label": "自動検知 ON"
+    },
+    {
+      "name": "auto-detect-off",
+      "file": "auto-detect-off.svg",
+      "symbol": "if-icon-auto-detect-off",
+      "label": "自動検知 OFF"
+    },
+    {
+      "name": "presence-live",
+      "file": "presence-live.svg",
+      "symbol": "if-icon-presence-live",
+      "label": "在席表示",
+      "note": "相手の閲覧・在席状態"
+    },
+    {
+      "name": "access-login",
+      "file": "access-login.svg",
+      "symbol": "if-icon-access-login",
+      "label": "ログイン必須",
+      "note": "鍵付きのアクセス境界"
+    },
+    {
+      "name": "access-link-guest",
+      "file": "access-link-guest.svg",
+      "symbol": "if-icon-access-link-guest",
+      "label": "リンク限定",
+      "note": "ゲスト向けのアクセス境界"
+    },
+    {
+      "name": "mute-receive",
+      "file": "mute-receive.svg",
+      "symbol": "if-icon-mute-receive",
+      "label": "受信ミュート"
+    },
+    {
+      "name": "history-float",
+      "file": "history-float.svg",
+      "symbol": "if-icon-history-float",
+      "label": "履歴・メモ"
+    },
+    {
+      "name": "revoke-stop",
+      "file": "revoke-stop.svg",
+      "symbol": "if-icon-revoke-stop",
+      "label": "共有を止める",
+      "note": "長押しによる即時停止"
+    },
+    {
+      "name": "disclosure-none",
+      "file": "disclosure-none.svg",
+      "symbol": "if-icon-disclosure-none",
+      "label": "渡さない（○）"
+    },
+    {
+      "name": "disclosure-ai",
+      "file": "disclosure-ai.svg",
+      "symbol": "if-icon-disclosure-ai",
+      "label": "AI にだけ渡す（◐）"
+    },
+    {
+      "name": "disclosure-all",
+      "file": "disclosure-all.svg",
+      "symbol": "if-icon-disclosure-all",
+      "label": "全部伝える（●）"
+    },
+    {
+      "name": "voice-memo",
+      "file": "voice-memo.svg",
+      "symbol": "if-icon-voice-memo",
+      "label": "音声メモ"
+    },
+    {
+      "name": "qr-share",
+      "file": "qr-share.svg",
+      "symbol": "if-icon-qr-share",
+      "label": "QR 共有"
+    },
+    {
+      "name": "care-preset",
+      "file": "care-preset.svg",
+      "symbol": "if-icon-care-preset",
+      "label": "配慮の希望"
+    },
+    {
+      "name": "between-space",
+      "file": "between-space.svg",
+      "symbol": "if-icon-between-space",
+      "label": "あいだ空間",
+      "note": "2 人の中間画面"
+    },
+    {
+      "name": "encrypt-vault",
+      "file": "encrypt-vault.svg",
+      "symbol": "if-icon-encrypt-vault",
+      "label": "暗号化して保管",
+      "note": "層 A パーソナル DB"
+    },
+    {
+      "name": "soft-close",
+      "file": "soft-close.svg",
+      "symbol": "if-icon-soft-close",
+      "label": "閉じる"
+    }
+  ]
+}

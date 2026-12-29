@@ -1,0 +1,14 @@
+node_modules/
+dist/
+storybook-static/
+.DS_Store
+playwright-report/
+test-results/
+__pycache__/
+*.pyc
+*.mp4
+*.webm
+*.wav
+work/
+.lake/
+specs/*/runs/

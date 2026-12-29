@@ -1,0 +1,44 @@
+Copyright (c) 2026 innerface. All rights reserved.
+
+All content in this repository — including source code, design tokens,
+documentation, formal specifications, official logos, symbol marks,
+wordmarks, icons, and all other brand assets — is proprietary to innerface
+and is made publicly available for viewing and reference only.
+
+No license or right is granted to copy, reproduce, modify, merge, publish,
+distribute, sublicense, sell, or otherwise use any part of this repository
+(including commercial use and trademark or brand use) without prior express
+written permission from the copyright holder (https://innerface.jp).
+
+---
+
+Third-Party Open Source Assets
+
+Bundled third-party font software located in `assets/fonts/` (Newsreader and
+Space Grotesk, including the subsets embedded in `brand/index.html`) is
+licensed under the SIL Open Font License, Version 1.1 (OFL-1.1).
+
+The applicable copyright notices and full license texts are provided in
+`assets/fonts/licenses.md`. Nothing in this notice restricts any rights
+granted by the SIL Open Font License, Version 1.1 with respect to those
+third-party fonts.
+
+---
+
+ライセンス（日本語要約）
+
+本リポジトリに含まれるすべてのコンテンツ（コード、デザイントークン、
+ドキュメント、形式仕様、公式ロゴ、シンボルマーク、ワードマーク、
+アイコン、その他のブランド資産）の権利は innerface に帰属します
+（All Rights Reserved）。
+
+本リポジトリは閲覧および参照を目的として公開しています。著作権者の事前の
+書面による許諾なく、本リポジトリの内容を複製、改変、再配布、商用利用、
+または商標・ブランドとして利用することはできません。許諾のお問い合わせは
+https://innerface.jp をご確認ください。
+
+ただし、`assets/fonts/` に同梱されている第三者オープンソース書体
+（Newsreader・Space Grotesk、および `brand/index.html` に埋め込まれた
+サブセット）については、各書体の原ライセンス（SIL Open Font License 1.1）
+が適用されます。著作権表示およびライセンス全文は `assets/fonts/licenses.md`
+を参照してください。
