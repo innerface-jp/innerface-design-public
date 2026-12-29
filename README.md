@@ -1,6 +1,6 @@
-# innerface-design
+# innerface-design-public
 
-`innerface-jp/innerface-design` は `innerface` のデザイントークン、ブランド資産、React UI コンポーネント、Storybook、および Lean 4 形式検品仕様を管理するリポジトリです。ブランド規則は [brand.md](brand.md)、実装仕様は [DESIGN.md](DESIGN.md) にまとめています。
+`innerface-jp/innerface-design-public` は `innerface` のデザイントークン、ブランド資産、React UI コンポーネント、Storybook、および Lean 4 形式検品仕様を管理するリポジトリです。ブランド規則は [brand.md](brand.md)、実装仕様は [DESIGN.md](DESIGN.md) にまとめています。
 
 このリポジトリは `@innerface/design-system` パッケージとして各プロダクトから参照されます。公開 LP（`innerface.jp`・`protocol.innerface.jp`）は git 依存としてコンポーネントとトークンを取り込み、層 A（`api.innerface.jp`）および層 B（`app.innerface.jp`）のサービスは生成済みの `dist/tokens.css` とアイコン資産を同期して見た目を揃えます。ロゴは静止形（円グリッド版 `V2_br_bold`）を基準とし、映像や UI での出現時も輪郭の変形・扇形切り欠き・上下反転・180° 回転は行わず、必要な場合のみ静かな不透明度フェード（`opacity`）で提示します。
 
@@ -35,7 +35,7 @@ npm run storybook            # Storybook 開発サーバー（6006 番ポート�
 他リポジトリからはコミット SHA を固定した git 依存として参照します。
 
 ```sh
-npm install "git+https://github.com/innerface-jp/innerface-design.git#<commit-sha>"
+npm install "git+https://github.com/innerface-jp/innerface-design-public.git#<commit-sha>"
 ```
 
 インストール時に `prepare` スクリプトが走り、`dist/tokens.css`・`dist/tailwind-theme.css`・`dist/motion-tokens.ts`・`dist/motion-tokens.js`・`dist/motion-tokens.d.ts`・`dist/video-tokens.json` の 6 ファイルが生成されます。光学トラッキング 4 段階トークン（`--if-tracking-display`・`--if-tracking-heading`・`--if-tracking-body`・`--if-tracking-caption`）は `dist/tokens.css` に `:lang(en)` / `:lang(ja)` の和欧自動切替付きで出力され、`dist/tailwind-theme.css` の `--tracking-*` と `dist/video-tokens.json` の `primitives.tracking` にも同期されます。

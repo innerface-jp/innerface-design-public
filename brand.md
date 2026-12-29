@@ -1,6 +1,6 @@
 # innerface ブランドシステム仕様書（`brand.md`）
 
-バージョン `2.0.0`（`@innerface/design-system` / 管理リポジトリ `innerface-jp/innerface-design`）。この 1 ファイルを読むことで、デザイナーと実装エージェントが `innerface` の UI・LP・スライド・3D 映像・アイコン・印刷物を一貫した基準で制作できるようにしています。AI エージェント向けの機械可読要約は `llms.txt` と `skills/innerface-design-knowledge/SKILL.md` を参照してください。
+バージョン `2.0.0`（`@innerface/design-system` / 公開リポジトリ `innerface-jp/innerface-design-public`）。この 1 ファイルを読むことで、デザイナーと実装エージェントが `innerface` の UI・LP・スライド・3D 映像・アイコン・印刷物を一貫した基準で制作できるようにしています。AI エージェント向けの機械可読要約は `llms.txt` と `skills/innerface-design-knowledge/SKILL.md` を参照してください。
 
 ## 1. ブランドの核とトーン
 

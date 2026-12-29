@@ -1,6 +1,6 @@
 # innerface Design System v2.0 仕様書
 
-この文書は `innerface-jp/innerface-design`（`@innerface/design-system` v2.0.0）が提供するトークン、ブランド資産、AI 向け同梱リファレンス、React UI コンポーネント、3D CG・泡網目の基準の現行実装仕様をまとめたものです。ブランド規則は `brand.md`、実装の数値・資産・生成手順はこの `DESIGN.md` を基準にします。
+この文書は `innerface-jp/innerface-design-public`（`@innerface/design-system` v2.0.0）が提供するトークン、ブランド資産、AI 向け同梱リファレンス、React UI コンポーネント、3D CG・泡網目の基準の現行実装仕様をまとめたものです。ブランド規則は `brand.md`、実装の数値・資産・生成手順はこの `DESIGN.md` を基準にします。
 
 公開 LP（`innerface.jp`・`protocol.innerface.jp`）はこのパッケージを git 依存として直接読み込みます。層 A の分散パーソナル DB・プロトコル領域（`api.innerface.jp` / `protocol.innerface.jp`）はコバルト青 × ひまわりゴールド、層 B の対話 UI・公開 LP・印刷ポスター（`app.innerface.jp` / `innerface.jp`）はエメラルド × ローズを使い、`dist/tokens.css` と生成済みアイコンを同期して見た目を揃える構成です。ブランド名は全面小文字の `innerface` に統一します。
 
