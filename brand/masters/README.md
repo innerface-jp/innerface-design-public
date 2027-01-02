@@ -1,32 +1,26 @@
-# ロゴ原版スロット
+# ロゴ原版スロット（v3.0 `founder_locked`）
 
-ロゴの原版は 2 系統あります。用途に応じて純ベクター原版と公式粒状原版を使い分けます。
+公式ロゴは単色顔料インクの純ベクター原版 1 系統を基準とし、`npm run build:brand` と `npm run build:icons` で全配色・全寸法の生成物とブランドガイド（`brand/index.html`）を決定的に作り直します。
 
-| 系統 | 置き場 | 対応する生成物 |
+| 種別 | 置き場 | 内容 |
 |---|---|---|
-| 純ベクター原版 | `brand/masters/symbol-master.svg`・`wordmark-master.svg`、白抜き用の `symbol-white-master.svg`・`wordmark-white-master.svg` | `brand/generated/logos/` のロゴ 4 体系（シンボル・ワードマーク・組み合わせ・マイクロ／アプリアイコン）× 配色 |
-| 公式粒状原版 | `assets/symbolmark(-b).svg`・`assets/logotypo-yoko(-b).svg`・`assets/logotypo(-b).svg` | `brand/generated/logos/` および `assets/generated/` の公式ラスター（`symbolmark-{a,b}.png`・`favicon-*`・`apple-touch-icon-*`・`social-icon-512-*`・`logotypo-yoko-*`・`logotypo-*`） |
+| 純ベクター原版（ロゴ） | `brand/masters/symbol-master.svg`（層 B・内向き括弧）・`symbol-a-master.svg`（層 A・外向き括弧）・`wordmark-master.svg`・`lockup-app-master.svg`・`lockup-drive-master.svg` | `brand/generated/logos/` のロゴ 4 体系と副題付きロックアップ 8 種（各層 4 配色） |
+| 純ベクター原版（独自アイコン 17 点） | `brand/masters/icons/*.svg`（24×24 純ベクターソリッド塗り、`shape-rendering="geometricPrecision"`、`fill="currentColor"`、`between-space` 廃止、`disclosure-ai` は左半塗り円 ◐） | `brand/icons/*.svg`・`brand/icons/sprite.svg`・`brand/icons/manifest.json` および `brand/index.html` の埋め込みスプライト |
+| 公式単色 SVG | `assets/symbolmark.svg`（層 B `#055134`）・`symbolmark-a.svg`（層 A `#133F95`）・`logotypo-yoko(-a).svg`・`logotypo(-a).svg` | `assets/generated/` の PNG・ICO・ドットマークおよび React `BrandMark` 向けアセット |
 
-## 純ベクター原版（`brand/masters/`）の規格
+## 幾何規則（v3.0 確定）
 
-- アウトライン化した純ベクター（`<path>` などの図形）だけで構成します（`<image>`・`<text>` を含めない）。
-- `viewBox` をインクの外接矩形に合わせ、余白を入れません。シンボルを決まった画布（F01 は 256×256）のまま置くときは、ルートに `data-ink-box="x0 y0 x1 y1"` でインクの外接矩形を宣言します。配置・グラデ・favicon はこの矩形を基準に計算します。ワードマークは上端を `f` の上端、下端をベースライン付近に合わせます。
-- **白抜きの穴は `fill="none"` か `fill-rule="evenodd"`（または `clip-rule`）の穴で表します**。白で塗った図形を重ねて中抜きを表現しません。
-- グラデーションはインクの外接矩形に `userSpaceOnUse` で掛け、層 B は `t = 0.45·nx + 0.55·ny`、層 A は `t = 0.55·nx + 0.45·(1 − ny)` とします。
-- **シンボルは正立で描きます**。層 A・層 B・単色墨・白抜き・スタンプとも同じ向きとし、上下反転も 180° 回転も行いません。
-- 白抜き用の原版（`*-white-master.svg`）は暗い地で太って見えないよう細らせた形にします。
+- **公式シンボル F01 `founder_locked`**：
+  - 層 B（`innerface / app`・主役）：2 つの括弧が内側へ向き合う形（`symbol-master.svg`、`viewBox="0 56 703 703"`、`data-ink-box="0 56 703 759"`）。
+  - 層 A（`innerface / drive`）：2 つの括弧が外側を囲む形（`symbol-a-master.svg`、`viewBox="0 56 703 703"`、`data-ink-box="0 56 703 759"`）。
+  - どちらも **水平 0.00° 固定** で運用します。回転、傾斜、引き伸ばし、旧 2 色グラデーション（`V2_br_bold`）は使用しません。
+- **公式ワードマーク**：全面小文字 `innerface` のアウトライン原版（`wordmark-master.svg`、`viewBox="860 0 3716 759"`、`data-ink-box="860 0 4576 759"`）。副題（`innerface / app`・`innerface / drive`）には `Spectral`（SIL OFL 1.1）400 を使います。
+- **横組み比率**：シンボル（703×703、`y = 56..759`）の右へ `157` 単位（シンボル幅の `0.2233` 倍）の間隔を空け、ワードマーク（`x = 860..4576`、`y = 0..759`）をベースライン揃えで組みます。
+- **縦組み比率**：シンボルの下にシンボル高の `0.20` 倍の間隔を空け、ワードマークを中央揃えで置きます。
+- **クリアスペース**：4 辺ともシンボル高の `0.5` 倍以上を確保します。
 
-## 公式粒状原版（`assets/`）の規格
+## 差し替えの手順
 
-- `viewBox` が描画の窓になります。シンボルはインクに密着させています。
-- 横組みのラスター出力は左右をインクの外接矩形から 4 単位ずつ空けて詰め、高さ 200px に揃えています。縦組みは `viewBox` の窓をそのまま 400×400 としています。
-
-## 収録原版の出どころ
-
-公式ロゴパック v4（F01 円グリッド版 `V2_br_bold`、2026-12-10 確定）から作成しています。
-
-- `symbol-master.svg`: パックの `symbol-mono.svg` のパス（10 個のアポロニウスの接円の弧で構成し右下内側アーチを最大 6.5px 補強した `V2_br_bold`、閉じた 3 次ベジェ 1 本・16 頂点）をそのまま使い、`fill="currentColor"` にしています。256×256 の画布のままで、インクの外接矩形はベジェの極値で測った `25 20.78 231 235.5` を `data-ink-box` に記載しています。
-- `symbol-white-master.svg`: パックの `symbol-white.svg` のパス（墨より約 0.55、面積比 3.0% 細い）。画布とインクの外接矩形の宣言値は墨と同じです。
-- `wordmark-master.svg` / `wordmark-white-master.svg`: パックの `wordmark-mono.svg`・`wordmark-white.svg` の 9 パスです。Newsreader（SIL Open Font License 1.1、`assets/fonts/`）の opsz 36 で、墨は wght 500、白抜きは wght 470 のアウトラインになっています。viewBox はインクに密着させた `0 0 602.29 115.64`（墨のインクの外接矩形、白抜きも同じ枠）です。
-- `assets/symbolmark(-b).svg`・`logotypo-yoko(-b).svg`・`logotypo(-b).svg`: パックの粒状 PNG（`symbol-layer-{b,a}-1024.png`・`lockup-horizontal-layer-{b,a}-2400.png`・`lockup-stacked-layer-{b,a}-1200.png`）を、層 A・B 共通のインクの外接矩形（アルファ > 0 の和）で可逆に切り出し、`<image>` 1 枚の SVG に包んだものです。
-- 横組み・縦組みの比率はパックの `lockup-*.svg` に配置されたパスのベジェの外接矩形から測っています。純ベクター原版から作った横組み・縦組みはパックの配置と画素で一致します（IoU: 横組み 0.9997、縦組み 0.998 以上）。
+1. アウトライン化した純ベクター（`<path>` 等の図形のみ。`<image>`・`<text>`・`<foreignObject>` 不可）を `brand/masters/` と `assets/` に配置します。
+2. `npm run build` および `npm run build:brand` を実行します。
+3. `npm run test:tokens`（Lean 4 `check-tokens` 含む）と `npm run test:brand` で再現性と規約整合を確認します。

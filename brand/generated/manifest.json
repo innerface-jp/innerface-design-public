@@ -1,10 +1,12 @@
 {
-  "name": "innerface brand logos",
+  "name": "innerface brand logos v3.0",
+  "edition": "founder_locked",
   "sources": {
-    "symbol": "brand/masters/symbol-master.svg",
+    "symbolB": "brand/masters/symbol-master.svg",
+    "symbolA": "brand/masters/symbol-a-master.svg",
     "wordmark": "brand/masters/wordmark-master.svg",
-    "symbolWhite": "brand/masters/symbol-white-master.svg",
-    "wordmarkWhite": "brand/masters/wordmark-white-master.svg",
+    "lockupApp": "brand/masters/lockup-app-master.svg",
+    "lockupDrive": "brand/masters/lockup-drive-master.svg",
     "tokens": "tokens/tokens.json"
   },
   "lockups": [
@@ -15,120 +17,87 @@
     "micro-app"
   ],
   "orientation": {
+    "angleDeg": 0,
     "upright": true,
-    "forbidFlip": true,
-    "forbidRotate180": true
+    "forbidTilt": true,
+    "forbidRotate": true,
+    "bracketByLayer": {
+      "b": "inward",
+      "a": "outward"
+    }
   },
   "colorways": {
-    "layer-a": {
-      "gradient": [
-        "#165DFF",
-        "#4E8DFF",
-        "#FFDA47",
-        "#F5B800"
-      ],
-      "offsets": [
-        0,
-        0.52,
-        0.82,
-        1
-      ],
-      "direction": "bottom-left to upper-right shoulder (t = 0.55*nx + 0.45*(1-ny) on the symbol ink box)"
-    },
     "layer-b": {
-      "gradient": [
-        "#46BC98",
-        "#46BC98",
-        "#F26E9A",
-        "#E44A7E"
-      ],
-      "offsets": [
-        0,
-        0.48,
-        0.86,
-        1
-      ],
-      "direction": "top-left to bottom-right (t = 0.45*nx + 0.55*ny on the symbol ink box)"
+      "solid": "#055134"
     },
-    "micro-layer-a": {
-      "gradient": [
-        "#1148C8",
-        "#165DFF",
-        "#F5B800",
-        "#F5B800"
-      ],
-      "usedBy": "micro-16, micro-32, presence"
-    },
-    "micro-layer-b": {
-      "gradient": [
-        "#0F7356",
-        "#128D6B",
-        "#F26E9A",
-        "#E44A7E"
-      ],
-      "usedBy": "micro-16, micro-32, presence"
-    },
-    "wordmark-layer-a": {
-      "gradient": [
-        "#1148C8",
-        "#946200"
-      ],
-      "usedBy": "wordmark-layer-a"
-    },
-    "wordmark-layer-b": {
-      "gradient": [
-        "#0F7356",
-        "#B82E5E"
-      ],
-      "usedBy": "wordmark-layer-b"
+    "layer-a": {
+      "solid": "#133F95"
     },
     "mono-ink": {
-      "solid": "#141413"
+      "solid": "#0D1F18"
+    },
+    "mono-ink-b": {
+      "solid": "#0D1F18"
+    },
+    "mono-ink-a": {
+      "solid": "#0E1A30"
     },
     "ink": {
-      "solid": "#141413"
+      "solid": "#0D1F18"
     },
     "inverse-white": {
-      "solid": "#FFFFFF"
+      "solid": "#F2F7F5"
+    },
+    "inverse-white-b": {
+      "solid": "#F2F7F5"
+    },
+    "inverse-white-a": {
+      "solid": "#F3F6FA"
     },
     "stamp": {
-      "solid": "#1148C8"
-    },
-    "official-layer-a": {
-      "source": "assets/symbolmark-b.svg",
-      "note": "公式粒状原版(青×黄、PNG 埋め込みか純ベクター)。ラスターのみ"
-    },
-    "official-layer-b": {
-      "source": "assets/symbolmark.svg",
-      "note": "公式粒状原版(エメラルド×ローズ、PNG 埋め込みか純ベクター)。ラスターのみ"
+      "solid": "#055134"
     }
   },
   "grounds": {
-    "light": "#F6F6F5",
-    "dark": "#141413"
+    "paper-b": "#F2F7F5",
+    "paper-a": "#F3F6FA",
+    "ink-b": "#055134",
+    "ink-a": "#133F95"
   },
   "geometry": {
     "symbolInkBox": [
-      25,
-      20.78,
-      231,
-      235.5
+      0,
+      56,
+      703,
+      759
     ],
     "clearspace": {
       "ratio": 0.5,
       "basis": "symbol ink height"
     },
     "comboHorizontal": {
-      "gap": 0.33,
+      "gap": 0.223,
       "gapBasis": "symbol ink width",
-      "wordmarkHeight": 0.677,
-      "wordmarkTop": 0.105,
+      "wordmarkHeight": 1.08,
+      "wordmarkTop": -0.08,
       "basis": "symbol ink height"
     },
     "comboStacked": {
-      "gap": 0.182,
-      "wordmarkHeight": 0.434,
+      "gap": 0.199,
+      "wordmarkHeight": 0.465,
       "basis": "symbol ink longest side"
+    },
+    "subtitleLockup": {
+      "font": "Spectral 400",
+      "outlined": true,
+      "fontSizeUnits": 480,
+      "baselineY": 749,
+      "gapAfterWordmarkUnits": 222,
+      "gapAfterWordmarkRatio": 0.3158,
+      "gapAfterSlashUnits": 240,
+      "gapAfterSlashRatio": 0.3414,
+      "gapBasis": "symbol ink height (703)",
+      "trackingEm": 0.022
     },
     "minimumSize": {
       "symbol": "24px",
@@ -139,97 +108,81 @@
   },
   "files": [
     {
-      "file": "logos/symbol-layer-a.svg",
-      "lockup": "symbol",
-      "colorway": "layer-a",
-      "ground": "light",
-      "aspect": 0.959
-    },
-    {
       "file": "logos/symbol-layer-b.svg",
       "lockup": "symbol",
       "colorway": "layer-b",
       "ground": "light",
-      "aspect": 0.959
+      "aspect": 1
+    },
+    {
+      "file": "logos/symbol-layer-a.svg",
+      "lockup": "symbol",
+      "colorway": "layer-a",
+      "ground": "light",
+      "aspect": 1
     },
     {
       "file": "logos/symbol-mono-ink.svg",
       "lockup": "symbol",
       "colorway": "mono-ink",
       "ground": "light",
-      "aspect": 0.959
+      "aspect": 1
     },
     {
       "file": "logos/symbol-inverse-white.svg",
       "lockup": "symbol",
       "colorway": "inverse-white",
       "ground": "dark",
-      "aspect": 0.959
+      "aspect": 1
     },
     {
       "file": "logos/symbol-stamp.svg",
       "lockup": "symbol",
       "colorway": "stamp",
       "ground": "light",
-      "aspect": 0.959
+      "aspect": 1
     },
     {
       "file": "logos/wordmark-ink.svg",
       "lockup": "wordmark",
       "colorway": "ink",
       "ground": "light",
-      "aspect": 5.208
+      "aspect": 4.896
     },
     {
       "file": "logos/wordmark-inverse-white.svg",
       "lockup": "wordmark",
       "colorway": "inverse-white",
       "ground": "dark",
-      "aspect": 5.208
-    },
-    {
-      "file": "logos/wordmark-layer-a.svg",
-      "lockup": "wordmark",
-      "colorway": "layer-a",
-      "ground": "light",
-      "aspect": 5.208
+      "aspect": 4.896
     },
     {
       "file": "logos/wordmark-layer-b.svg",
       "lockup": "wordmark",
       "colorway": "layer-b",
       "ground": "light",
-      "aspect": 5.208
+      "aspect": 4.896
+    },
+    {
+      "file": "logos/wordmark-layer-a.svg",
+      "lockup": "wordmark",
+      "colorway": "layer-a",
+      "ground": "light",
+      "aspect": 4.896
     },
     {
       "file": "logos/wordmark-stamp.svg",
       "lockup": "wordmark",
       "colorway": "stamp",
       "ground": "light",
-      "aspect": 5.208
-    },
-    {
-      "file": "logos/combo-horizontal-layer-a.svg",
-      "lockup": "combo-horizontal",
-      "colorway": "layer-a",
-      "ground": "light",
-      "aspect": 4.801,
-      "clearspace": 0.5
-    },
-    {
-      "file": "logos/combo-stacked-layer-a.svg",
-      "lockup": "combo-stacked",
-      "colorway": "layer-a",
-      "ground": "light",
-      "aspect": 1.399,
-      "clearspace": 0.5
+      "aspect": 4.896
     },
     {
       "file": "logos/combo-horizontal-layer-b.svg",
       "lockup": "combo-horizontal",
       "colorway": "layer-b",
       "ground": "light",
-      "aspect": 4.801,
+      "aspect": 6.029,
       "clearspace": 0.5
     },
     {
@@ -237,7 +190,23 @@
       "lockup": "combo-stacked",
       "colorway": "layer-b",
       "ground": "light",
-      "aspect": 1.399,
+      "aspect": 1.368,
+      "clearspace": 0.5
+    },
+    {
+      "file": "logos/combo-horizontal-layer-a.svg",
+      "lockup": "combo-horizontal",
+      "colorway": "layer-a",
+      "ground": "light",
+      "aspect": 6.029,
+      "clearspace": 0.5
+    },
+    {
+      "file": "logos/combo-stacked-layer-a.svg",
+      "lockup": "combo-stacked",
+      "colorway": "layer-a",
+      "ground": "light",
+      "aspect": 1.368,
       "clearspace": 0.5
     },
     {
@@ -245,7 +214,7 @@
       "lockup": "combo-horizontal",
       "colorway": "mono-ink",
       "ground": "light",
-      "aspect": 4.801,
+      "aspect": 6.029,
       "clearspace": 0.5
     },
     {
@@ -253,7 +222,7 @@
       "lockup": "combo-stacked",
       "colorway": "mono-ink",
       "ground": "light",
-      "aspect": 1.399,
+      "aspect": 1.368,
       "clearspace": 0.5
     },
     {
@@ -261,7 +230,7 @@
       "lockup": "combo-horizontal",
       "colorway": "inverse-white",
       "ground": "dark",
-      "aspect": 4.801,
+      "aspect": 6.029,
       "clearspace": 0.5
     },
     {
@@ -269,7 +238,7 @@
       "lockup": "combo-stacked",
       "colorway": "inverse-white",
       "ground": "dark",
-      "aspect": 1.399,
+      "aspect": 1.368,
       "clearspace": 0.5
     },
     {
@@ -277,7 +246,7 @@
       "lockup": "combo-horizontal",
       "colorway": "stamp",
       "ground": "light",
-      "aspect": 4.801,
+      "aspect": 6.029,
       "clearspace": 0.5
     },
     {
@@ -285,18 +254,88 @@
       "lockup": "combo-stacked",
       "colorway": "stamp",
       "ground": "light",
-      "aspect": 1.399,
+      "aspect": 1.368,
       "clearspace": 0.5
     },
     {
-      "file": "logos/micro-16-a.svg",
-      "lockup": "micro-app",
+      "file": "logos/combo-subtitle-app-layer-b.svg",
+      "lockup": "combo-horizontal",
+      "subtitle": "app",
+      "layer": "b",
+      "colorway": "layer-b",
+      "ground": "light",
+      "aspect": 6.88,
+      "clearspace": 0.5
+    },
+    {
+      "file": "logos/combo-subtitle-app-mono-ink.svg",
+      "lockup": "combo-horizontal",
+      "subtitle": "app",
+      "layer": "b",
+      "colorway": "mono-ink",
+      "ground": "light",
+      "aspect": 6.88,
+      "clearspace": 0.5
+    },
+    {
+      "file": "logos/combo-subtitle-app-inverse-white.svg",
+      "lockup": "combo-horizontal",
+      "subtitle": "app",
+      "layer": "b",
+      "colorway": "inverse-white",
+      "ground": "dark",
+      "aspect": 6.88,
+      "clearspace": 0.5
+    },
+    {
+      "file": "logos/combo-subtitle-app-stamp.svg",
+      "lockup": "combo-horizontal",
+      "subtitle": "app",
+      "layer": "b",
+      "colorway": "stamp",
+      "ground": "light",
+      "aspect": 6.88,
+      "clearspace": 0.5
+    },
+    {
+      "file": "logos/combo-subtitle-drive-layer-a.svg",
+      "lockup": "combo-horizontal",
+      "subtitle": "drive",
+      "layer": "a",
       "colorway": "layer-a",
       "ground": "light",
-      "size": 16,
-      "padding": 0.5,
-      "opticalStroke": 0.75,
-      "master": "symbol-master.svg"
+      "aspect": 8.204,
+      "clearspace": 0.5
+    },
+    {
+      "file": "logos/combo-subtitle-drive-mono-ink.svg",
+      "lockup": "combo-horizontal",
+      "subtitle": "drive",
+      "layer": "a",
+      "colorway": "mono-ink",
+      "ground": "light",
+      "aspect": 8.204,
+      "clearspace": 0.5
+    },
+    {
+      "file": "logos/combo-subtitle-drive-inverse-white.svg",
+      "lockup": "combo-horizontal",
+      "subtitle": "drive",
+      "layer": "a",
+      "colorway": "inverse-white",
+      "ground": "dark",
+      "aspect": 8.204,
+      "clearspace": 0.5
+    },
+    {
+      "file": "logos/combo-subtitle-drive-stamp.svg",
+      "lockup": "combo-horizontal",
+      "subtitle": "drive",
+      "layer": "a",
+      "colorway": "stamp",
+      "ground": "light",
+      "aspect": 8.204,
+      "clearspace": 0.5
     },
     {
       "file": "logos/micro-16-b.svg",
@@ -304,8 +343,28 @@
       "colorway": "layer-b",
       "ground": "light",
       "size": 16,
-      "padding": 0.5,
-      "opticalStroke": 0.75,
+      "padding": 1,
+      "opticalStroke": 0.3,
+      "master": "symbol-master.svg"
+    },
+    {
+      "file": "logos/micro-16-a.svg",
+      "lockup": "micro-app",
+      "colorway": "layer-a",
+      "ground": "light",
+      "size": 16,
+      "padding": 1,
+      "opticalStroke": 0.3,
+      "master": "symbol-a-master.svg"
+    },
+    {
+      "file": "logos/micro-32-b.svg",
+      "lockup": "micro-app",
+      "colorway": "layer-b",
+      "ground": "light",
+      "size": 32,
+      "padding": 2,
+      "opticalStroke": 0.25,
       "master": "symbol-master.svg"
     },
     {
@@ -314,18 +373,18 @@
       "colorway": "layer-a",
       "ground": "light",
       "size": 32,
-      "padding": 1,
-      "opticalStroke": 0.7,
-      "master": "symbol-master.svg"
+      "padding": 2,
+      "opticalStroke": 0.25,
+      "master": "symbol-a-master.svg"
     },
     {
-      "file": "logos/micro-32-b.svg",
+      "file": "logos/presence-b.svg",
       "lockup": "micro-app",
       "colorway": "layer-b",
       "ground": "light",
-      "size": 32,
-      "padding": 1,
-      "opticalStroke": 0.7,
+      "size": 24,
+      "padding": 1.5,
+      "opticalStroke": 0.25,
       "master": "symbol-master.svg"
     },
     {
@@ -334,29 +393,9 @@
       "colorway": "layer-a",
       "ground": "light",
       "size": 24,
-      "padding": 1,
-      "opticalStroke": 0.65,
-      "master": "symbol-master.svg"
-    },
-    {
-      "file": "logos/presence-b.svg",
-      "lockup": "micro-app",
-      "colorway": "layer-b",
-      "ground": "light",
-      "size": 24,
-      "padding": 1,
-      "opticalStroke": 0.65,
-      "master": "symbol-master.svg"
-    },
-    {
-      "file": "logos/app-icon-180-a.svg",
-      "lockup": "micro-app",
-      "colorway": "layer-a",
-      "ground": "light",
-      "size": 180,
-      "padding": 34,
-      "opticalStroke": 0,
-      "master": "symbol-master.svg"
+      "padding": 1.5,
+      "opticalStroke": 0.25,
+      "master": "symbol-a-master.svg"
     },
     {
       "file": "logos/app-icon-180-b.svg",
@@ -369,32 +408,14 @@
       "master": "symbol-master.svg"
     },
     {
-      "file": "logos/favicon-a.svg",
+      "file": "logos/app-icon-180-a.svg",
       "lockup": "micro-app",
       "colorway": "layer-a",
       "ground": "light",
-      "size": 32,
-      "tile": {
-        "fill": "#F6F6F5",
-        "radius": "22%",
-        "stroke": "#141413",
-        "strokeOpacity": 0.12,
-        "strokeWidth": 1
-      },
-      "symbol": {
-        "fill": "#1148C8",
-        "inkSize": {
-          "16": 11.6,
-          "32": 23
-        },
-        "centeredBy": "ink box",
-        "upright": true
-      },
-      "opticalStroke": {
-        "16": 0.8,
-        "32": 0.7
-      },
-      "cacheBust": "?v=5"
+      "size": 180,
+      "padding": 34,
+      "opticalStroke": 0,
+      "master": "symbol-a-master.svg"
     },
     {
       "file": "logos/favicon-b.svg",
@@ -403,90 +424,54 @@
       "ground": "light",
       "size": 32,
       "tile": {
-        "fill": "#F6F6F5",
+        "fill": "#F2F7F5",
         "radius": "22%",
-        "stroke": "#141413",
-        "strokeOpacity": 0.12,
+        "stroke": "#055134",
+        "strokeOpacity": 0.28,
         "strokeWidth": 1
       },
       "symbol": {
-        "fill": "#0F7356",
+        "fill": "#055134",
         "inkSize": {
-          "16": 11.6,
-          "32": 23
+          "16": 11.4,
+          "32": 22
         },
         "centeredBy": "ink box",
-        "upright": true
+        "angleDeg": 0
       },
       "opticalStroke": {
-        "16": 0.8,
-        "32": 0.7
+        "16": 0.35,
+        "32": 0.25
       },
-      "cacheBust": "?v=5"
+      "cacheBust": "?v=6"
     },
     {
-      "file": "logos/symbolmark-a.png",
-      "lockup": "symbol",
-      "colorway": "official-layer-a",
-      "ground": "light",
-      "size": 400,
-      "source": "assets/symbolmark-b.svg"
-    },
-    {
-      "file": "logos/favicon-16-a.png",
-      "lockup": "micro-app",
-      "colorway": "layer-a",
-      "ground": "light",
-      "size": 16,
-      "source": "logos/favicon-a.svg"
-    },
-    {
-      "file": "logos/favicon-32-a.png",
+      "file": "logos/favicon-a.svg",
       "lockup": "micro-app",
       "colorway": "layer-a",
       "ground": "light",
       "size": 32,
-      "source": "logos/favicon-a.svg"
-    },
-    {
-      "file": "logos/favicon-a.ico",
-      "lockup": "micro-app",
-      "colorway": "layer-a",
-      "ground": "light",
-      "size": 32,
-      "source": "logos/favicon-a.svg"
-    },
-    {
-      "file": "logos/apple-touch-icon-a.png",
-      "lockup": "micro-app",
-      "colorway": "official-layer-a",
-      "ground": "light",
-      "size": 180,
-      "source": "assets/symbolmark-b.svg"
-    },
-    {
-      "file": "logos/social-icon-512-a.png",
-      "lockup": "micro-app",
-      "colorway": "official-layer-a",
-      "ground": "light",
-      "size": 512,
-      "source": "assets/symbolmark-b.svg"
-    },
-    {
-      "file": "logos/logotypo-yoko-a.png",
-      "lockup": "combo-horizontal",
-      "colorway": "official-layer-a",
-      "ground": "light",
-      "size": 957,
-      "source": "assets/logotypo-yoko-b.svg"
-    },
-    {
-      "file": "logos/logotypo-a.png",
-      "lockup": "combo-stacked",
-      "colorway": "official-layer-a",
-      "ground": "light",
-      "size": 400,
-      "source": "assets/logotypo-b.svg"
+      "tile": {
+        "fill": "#F3F6FA",
+        "radius": "22%",
+        "stroke": "#133F95",
+        "strokeOpacity": 0.28,
+        "strokeWidth": 1
+      },
+      "symbol": {
+        "fill": "#133F95",
+        "inkSize": {
+          "16": 11.4,
+          "32": 22
+        },
+        "centeredBy": "ink box",
+        "angleDeg": 0
+      },
+      "opticalStroke": {
+        "16": 0.35,
+        "32": 0.25
+      },
+      "cacheBust": "?v=6"
     },
     {
       "file": "logos/symbolmark-b.png",
@@ -541,7 +526,7 @@
       "lockup": "combo-horizontal",
       "colorway": "official-layer-b",
       "ground": "light",
-      "size": 957,
+      "size": 1206,
       "source": "assets/logotypo-yoko.svg"
     },
     {
@@ -551,6 +536,70 @@
       "ground": "light",
       "size": 400,
       "source": "assets/logotypo.svg"
+    },
+    {
+      "file": "logos/symbolmark-a.png",
+      "lockup": "symbol",
+      "colorway": "official-layer-a",
+      "ground": "light",
+      "size": 400,
+      "source": "assets/symbolmark-a.svg"
+    },
+    {
+      "file": "logos/favicon-16-a.png",
+      "lockup": "micro-app",
+      "colorway": "layer-a",
+      "ground": "light",
+      "size": 16,
+      "source": "logos/favicon-a.svg"
+    },
+    {
+      "file": "logos/favicon-32-a.png",
+      "lockup": "micro-app",
+      "colorway": "layer-a",
+      "ground": "light",
+      "size": 32,
+      "source": "logos/favicon-a.svg"
+    },
+    {
+      "file": "logos/favicon-a.ico",
+      "lockup": "micro-app",
+      "colorway": "layer-a",
+      "ground": "light",
+      "size": 32,
+      "source": "logos/favicon-a.svg"
+    },
+    {
+      "file": "logos/apple-touch-icon-a.png",
+      "lockup": "micro-app",
+      "colorway": "official-layer-a",
+      "ground": "light",
+      "size": 180,
+      "source": "assets/symbolmark-a.svg"
+    },
+    {
+      "file": "logos/social-icon-512-a.png",
+      "lockup": "micro-app",
+      "colorway": "official-layer-a",
+      "ground": "light",
+      "size": 512,
+      "source": "assets/symbolmark-a.svg"
+    },
+    {
+      "file": "logos/logotypo-yoko-a.png",
+      "lockup": "combo-horizontal",
+      "colorway": "official-layer-a",
+      "ground": "light",
+      "size": 1206,
+      "source": "assets/logotypo-yoko-a.svg"
+    },
+    {
+      "file": "logos/logotypo-a.png",
+      "lockup": "combo-stacked",
+      "colorway": "official-layer-a",
+      "ground": "light",
+      "size": 400,
+      "source": "assets/logotypo-a.svg"
     }
   ]
 }

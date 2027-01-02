@@ -1,11 +1,11 @@
-# 書体ファイル
+# 書体ファイル一覧（v3.0.0）
 
 | ファイル | 書体 | 範囲 | ライセンス | 入手元 |
 |---|---|---|---|---|
-| `Newsreader[opsz,wght].ttf` | Newsreader（可変 opsz 6–72・wght 200–800） | 全字形（正本） | SIL Open Font License 1.1 | 公式ロゴ・フォントパック v4 の `fonts/`（Google Fonts `google/fonts` の `ofl/newsreader/`） |
-| `newsreader-latin-opsz-wght.woff2` | Newsreader（可変 opsz・wght） | Latin サブセット | SIL Open Font License 1.1 | 上の TTF から可変軸 opsz・wght を保ったまま WOFF2 化したサブセット |
-| `space-grotesk-latin-wght.woff2` | Space Grotesk（可変 wght 400–700） | Latin サブセット | SIL Open Font License 1.1 | Google Fonts（`fonts.gstatic.com/s/spacegrotesk/v22/`） |
+| `zen-kaku-gothic-antique-400.woff2` / `500.woff2` / `700.woff2` | Zen Kaku Gothic Antique（400 / 500 / 700） | 全字形（TTF から無劣化 WOFF2 変換） | SIL Open Font License 1.1 | Google Fonts（`google/fonts/main/ofl/zenkakugothicantique/`） |
+| `shippori-mincho-400.woff2` / `500.woff2` / `600.woff2` | Shippori Mincho（400 / 500 / 600） | 全字形（TTF から無劣化 WOFF2 変換） | SIL Open Font License 1.1 | Google Fonts（`google/fonts/main/ofl/shipporimincho/`） |
+| `spectral-400.woff2` / `500.woff2` | Spectral（400 / 500） | 欧文サブセット | SIL Open Font License 1.1 | Google Fonts（`google/fonts/main/ofl/spectral/`） |
+| `xanh-mono-400.woff2` | Xanh Mono（400） | 欧文・記号 | SIL Open Font License 1.1 | Google Fonts / Yellow Type Foundry（`google/fonts/main/ofl/xanhmono/`） |
+| `guide/*.woff2` | 上記和文 2 書体のブランドガイド埋め込み用サブセット | ガイド本文＋ASCII・かな・カナ・記号・常用字 | SIL Open Font License 1.1 | 上記 WOFF2 から `pyftsubset` で作成 |
 
-ライセンスの全文（Newsreader・Space Grotesk の OFL.txt）は [licenses.md](licenses.md) に収録しています。
-
-2 つの WOFF2 ファイルは `brand/index.html` に base64 で埋め込まれており、オフライン閲覧時にも書体標本が代替書体に落ちない構成です。Noto Sans JP はファイルサイズが大きいため埋め込まず、閲覧環境の書体に任せています。
+各書体の原典 `OFL.txt` 全文は同ディレクトリの `*-OFL.txt` および `licenses.md` に収録しています。

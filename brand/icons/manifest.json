@@ -1,19 +1,16 @@
 {
   "name": "innerface icon pack",
-  "style": "pixel-glitch",
-  "grid": 16,
-  "safePadding": 1,
+  "version": "3.0.0",
+  "style": "solid-vector",
+  "viewBox": "0 0 24 24",
+  "grid": 24,
+  "shapeRendering": "geometricPrecision",
   "sizes": [
     16,
+    24,
     32
   ],
-  "scalingNote": "16px (1:1) and 32px (2:1) preserve crisp integer pixel steps across DPR 1/2/3; avoid non-integer 20px/24px scaling",
-  "motifs": [
-    "integer 16x16 pixel grid with subtle 1px horizontal row-shifts and stepped pixel contours — keeping silhouettes intact without slicing across metaphors",
-    "universal metaphors readable at 16px without a label (key, padlock, bell with slash, microphone, chat bubble, clock, chain link, hand)",
-    "no white slits across the shape; the diagonal slash is reserved for mute-receive",
-    "3-step disclosure on one clean symmetric stepped circle: hollow / left half / full"
-  ],
+  "scalingNote": "24x24 pure solid vector (geometricPrecision, fill=currentColor); crisp at 16px, 24px, and 32px across DPR 1/2/3",
   "sprite": "sprite.svg",
   "icons": [
     {
@@ -110,13 +107,6 @@
       "file": "care-preset.svg",
       "symbol": "if-icon-care-preset",
       "label": "配慮の希望"
-    },
-    {
-      "name": "between-space",
-      "file": "between-space.svg",
-      "symbol": "if-icon-between-space",
-      "label": "あいだ空間",
-      "note": "2 人の中間画面"
     },
     {
       "name": "encrypt-vault",
